@@ -3,7 +3,25 @@
 #include <string.h>
 #include <math.h>
 
-#define BATTERIES 3
+#define BATTERIES 12
+
+// unsigned long maxJoltage2(char * banks[], int numBanks){
+//     unsigned long total = 0;
+
+//     for (int i = 0; i < numBanks; i++){
+//         int currJoltage = 0;
+//         int prevMax = 0;
+//         int endDist = 12;
+
+//         for (int j = 0; j < 12; i++){
+//             int currMax = 0;
+            
+//             currJoltage + currMax;
+//         }
+//     }
+
+//     return total;
+// }
 
 unsigned long maxJoltage2(char * banks[], int numBanks){
     unsigned long total = 0; 
@@ -12,32 +30,48 @@ unsigned long maxJoltage2(char * banks[], int numBanks){
 
     for (int i = 0; i < numBanks; i++){
         printf("banks[%d]: %s", i, banks[i]);
-        
-        char currJoltage[] = "000";
-
         int len = strlen(banks[i]);
+
+        char currJoltage[] = "000000000000";
+        int currJoltageIndecies[] = {0,0,0,0,0,0,0,0,0,0,0,0};
+
+        for (int j = 0; j < 12; j++){
+            currJoltage[j] = banks[i][j];
+            currJoltageIndecies[j] = j;
+        }
+
         for (int j = 0; j < len; j++){
             char currChar = banks[i][j];
-            printf("-> %s", currJoltage);
+            // printf("-> %s", currJoltage);
 
             // k might reach 12 inside the loop
-            for (int k = 0; k < BATTERIES; k++) {
+            int k = 0;
+            while (k < BATTERIES){
+            // for (int k = 0; k < BATTERIES; k++) {
                 // printf("\n\t k:  %d", k);
                 // j < len - (12 - 1 - k) : more than enough spaces left
                 printf("\n\t %d %d %d %d", currChar - 48, currChar > currJoltage[k], j < len - (BATTERIES - k), k);
-                if (currChar > currJoltage[k] && j < len - BATTERIES + k){
+
+                if (currChar > currJoltage[k] && j <= len - BATTERIES + k && j > currJoltageIndecies[k]){
                     int offset = 0;
                     while (k < BATTERIES){
                         // use concat later
                         currJoltage[k] = banks[i][j + offset];
-                        printf("\n\t-> %s", currJoltage);
+                        currJoltageIndecies[k] = j + offset;
+                        printf("\n\t-> %s\n", currJoltage);
                         k ++;
                         offset++;
                     }
                     break;
                     // adjust following values
                 }
+                k++;
             }
+            printf(" indecies : ");
+            for (int yomama = 0; yomama < 12; yomama++){
+                printf("%d ", currJoltageIndecies[yomama]);
+            }
+            printf("\n");
             printf("-> %s", currJoltage);
 
             // char currChar = banks[i][j];
@@ -66,11 +100,10 @@ int maxJoltage(char * banks[], int numBanks){
 
     for (int i = 0; i < numBanks; i++){
         printf("banks[%d]: %s", i, banks[i]);
-        
+        int len = strlen(banks[i]);
+
         int firstMax = 0;
         int secMax = 0;
-
-        int len = strlen(banks[i]);
         for (int j = 0; j < len; j++){
             char currChar = banks[i][j];
             int currInt = currChar - 48; // ascii to int conversion
@@ -101,7 +134,7 @@ int main(){
 
     char ** banks;
     
-    FILE * fptr = fopen("sample.txt", "r");
+    FILE * fptr = fopen("input.txt", "r");
     int lineNum = 1;
     char strBuffer[1024];
     
